@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="n8n-nodes-happywan by BeatAPI" width="100%" />
+</p>
+
 # n8n-nodes-happywan — HappyWan / Black Falcon n8n Community Node (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/n8n-nodes-happywan/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/n8n-nodes-happywan/actions/workflows/ci.yml)
@@ -21,7 +25,7 @@ flowchart LR
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=happywan"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -62,6 +66,23 @@ npm install /path/to/n8n-nodes-happywan
 ## Ready-to-Import n8n Workflow
 
 Import [`workflows/quickstart-workflow.json`](workflows/quickstart-workflow.json) directly inside n8n (**Workflows → Import from File**), select your **BeatAPI API** credential, and click **Execute Workflow**.
+
+## Production Prompt & Workflow Cookbook (HappyWan)
+
+HappyWan excels at **long single-pass scenes (up to 45s)** and **dense omni-modal reference anchoring (up to 70 files)**. Use these verified patterns on BeatAPI:
+
+### Recipe 1: Multi-Shot 20s Commercial with Native Audio
+> *"Opening wide shot of an artisanal espresso bar at sunrise as steam rises from a copper portafilter (0-6s). Smooth whip-pan to a barista pouring silky latte art in crisp macro slow-motion (6-13s). Pull back to a sunlit walnut counter as morning street ambiance and gentle espresso hiss fade in (13-20s). 35mm cinema lens, natural film grain."*
+- Recommended params: `model: "happywan"`, `duration: 20`, `resolution: "1080p"`, `generate_audio: true` (`$2.824` on BeatAPI vs `$3.53` official list).
+
+### Recipe 2: Character + Motion + Voice Anchoring (`@image1`, `@video1`, `@audio1`)
+- Upload character sheets with `POST /v1/files` and cite them inline:
+  > *"Keep the jacket silhouette and facial likeness from `@image1`, match the handheld Steadicam pacing of `@video1`, and align footsteps and ambient wind to `@audio1`."*
+- Contract rule: whenever `reference_audios` is passed, pair it with at least one visual reference (`reference_images` or `reference_videos`).
+
+### Recipe 3: Same-Endpoint Wardrobe Edit & Seamless Clip Extension
+- **Edit (`task_type: "edit"`)**: Pass `reference_videos: [source_mp4]` + `prompt: "Replace the white linen shirt with matte olive suede while keeping the exact hand motion and studio lighting."`.
+- **Extend (`task_type: "extend"`)**: Pass `reference_videos: [source_mp4]`, `duration: 10`, `aspect_ratio: "adaptive"` to seamlessly continue the final motion vector.
 
 ## Why Use BeatAPI for HappyWan?
 
