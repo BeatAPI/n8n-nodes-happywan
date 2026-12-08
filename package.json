@@ -1,0 +1,49 @@
+{
+  "name": "n8n-nodes-happywan",
+  "version": "1.0.0",
+  "description": "n8n community node for HappyWan via BeatAPI (happywan): 4–45s 1080p AI video, up to 70 omni-modal inputs, native audio, and built-in edit & extend on BeatAPI (20% off official list).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "happywan",
+    "happywan-api",
+    "black-falcon",
+    "alibaba-wan",
+    "ai-video-generation",
+    "text-to-video",
+    "image-to-video",
+    "video-editing",
+    "beatapi"
+  ],
+  "license": "MIT",
+  "homepage": "https://beatapi.io/happywan-api",
+  "author": {
+    "name": "BeatAPI",
+    "email": "support@beatapi.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/n8n-nodes-happywan.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/BeatApiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/BeatApiHappyWan/BeatApiHappyWan.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.8.2"
+  }
+}
