@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-happywan",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "n8n community node for HappyWan via BeatAPI (happywan): 4–45s 1080p AI video, up to 70 omni-modal inputs, native audio, and built-in edit & extend on BeatAPI (20% off official list).",
   "keywords": [
     "happywan",
@@ -55,5 +55,8 @@
     "@types/node": "^22.15.0",
     "n8n-workflow": "^1.82.0",
     "typescript": "^5.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

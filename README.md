@@ -15,7 +15,7 @@ Automate **HappyWan / Black Falcon** (`happywan`) generation pipelines directly 
 
 - **Live Model Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
@@ -58,12 +58,15 @@ npm install /path/to/n8n-nodes-happywan
 
 ## Credentials Setup
 
-1. Create a BeatAPI API key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys).
+1. Create a BeatAPI API key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys).
 2. In n8n, go to **Credentials → New Credential → BeatAPI API**.
 3. Paste your Bearer API key (Gateway Base URL defaults to `https://api.beatapi.io`).
 4. Click **Test** — n8n verifies the credential live against `GET /v1/usage`.
 
-## Ready-to-Import n8n Workflow
+## Ready-to-Import n8n Workflows
+
+- **Zero-Install Native HTTP Workflow (n8n Cloud & Self-Hosted):** Import [`workflows/happywan-native-http-workflow.json`](workflows/happywan-native-http-workflow.json) with standard **HTTP Bearer Auth** credentials and built-in retry/polling.
+- **Community Node Template:**
 
 Import [`workflows/quickstart-workflow.json`](workflows/quickstart-workflow.json) directly inside n8n (**Workflows → Import from File**), select your **BeatAPI API** credential, and click **Execute Workflow**.
 
@@ -119,7 +122,7 @@ HappyWan excels at **long single-pass scenes (up to 45s)** and **dense omni-moda
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
 | `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
 | `422 Unprocessable Entity` | Parameter outside live model contract | Verify resolution, aspect ratio, duration, and reference counts against the live model spec. |
@@ -148,8 +151,11 @@ Yes. Leave **Wait Until Completed** enabled to poll `GET /v1/tasks/{task_id}` re
 
 ## Related BeatAPI Projects
 
+- **HappyWan Overview Guide:** [beatapi.io/blog/what-is-happywan](https://beatapi.io/blog/what-is-happywan)
+- **HappyWan Pricing Breakdown (5 Locales):** [beatapi.io/blog/happywan-api-pricing](https://beatapi.io/blog/happywan-api-pricing)
+- **HappyWan vs Seedance 2.5 Comparison:** [beatapi.io/blog/happywan-vs-seedance-2-5](https://beatapi.io/blog/happywan-vs-seedance-2-5)
 - **Live BeatAPI Model Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api)
-- **150+ HappyWan Prompts Gallery:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts)
+- **200+ HappyWan Prompts Gallery:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts)
 - **BeatAPI/awesome-happywan-prompts:** [github.com/BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
 - **MCP Server (Claude / Cursor / Glama):** [BeatAPI/happywan-mcp](https://github.com/BeatAPI/happywan-mcp)
 - **ComfyUI Custom Nodes:** [BeatAPI/happywan-comfyui](https://github.com/BeatAPI/happywan-comfyui)
